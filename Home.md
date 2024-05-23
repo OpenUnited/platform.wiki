@@ -41,12 +41,14 @@ This page outlines the status values and relationships between the `Initiative`,
 
 4. **BountyClaim**
    - **Status Values**:
-     - **Claimed**: The bounty claim has been made by a contributor.
-     - **In Progress**: Work on the claimed bounty is currently in progress.
-     - **Review Requested**: The contributor has requested a review of the completed work.
+     - **Requested**: The bounty claim has been made by a contributor.
+     - **Cancelled**: The contributor has cancelled their request to claim the bounty.
+     - **Rejected**: The product team rejected the contributor's request to claim the bounty.
+     - **Granted**: The claim is active and the contributor is actively working on the bounty.
+     - **Contributed**: The contributor has completed work and submitted it for review.
      - **Completed**: The claim has been successfully completed and accepted.
-     - **Rejected**: The claim has been rejected after review.
-     - **Cancelled**: The claim has been cancelled and will not proceed.
+     - **Failed**: The work was submitted but rejected. The Bounty is then made available again to be claimed by someone else.
+
    - **Relationships**:
      - A bounty claim is linked to a `Bounty`.
      - A bounty claim is linked to a `Person`.
