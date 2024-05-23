@@ -1,0 +1,74 @@
+
+### Product Documentation: Initiative, Challenge, Bounty, and BountyClaim Models
+
+#### Overview
+
+This page outlines the status values and relationships between the `Initiative`, `Challenge`, `Bounty`, and `BountyClaim` models within OpenUnited. These models are designed to help product teams and contributors to have a shared and simple set of concepts to get things done with the benefits of product management and a talent marketplace in one platform.  
+
+#### Models and Their Status Values
+
+1. **Initiative**
+   - **Status Values**:
+     - **Draft**: The initiative is in the initial stage and not yet active.
+     - **Active**: The initiative is currently in progress.
+     - **Completed**: The initiative has been successfully completed.
+     - **Cancelled**: The initiative has been cancelled and will not be completed.
+   - **Relationships**:
+     - An initiative is linked to a `Product`.
+     - An initiative can contain multiple `Challenges`.
+
+2. **Challenge**
+   - **Status Values**:
+     - **Draft**: The challenge is in the initial stage and not yet active.
+     - **Blocked**: The challenge is currently impeded by an issue.
+     - **Active**: The challenge is currently in progress.
+     - **Completed**: The challenge has been successfully completed.
+     - **Cancelled**: The challenge has been cancelled and will not be completed.
+   - **Relationships**:
+     - A challenge can be optionally linked to an `Initiative`.
+     - A challenge can contain multiple `Bounties`.
+
+3. **Bounty**
+   - **Status Values**:
+     - **Available**: The bounty is available to be claimed.
+     - **Claimed**: The bounty has been claimed by a contributor.
+     - **In Review**: The completed work for the bounty is under review.
+     - **Completed**: The bounty has been successfully completed.
+     - **Cancelled**: The bounty has been cancelled and will not be completed.
+   - **Relationships**:
+     - A bounty is linked to a `Challenge`.
+     - A bounty can have multiple `BountyClaims`.
+
+4. **BountyClaim**
+   - **Status Values**:
+     - **Claimed**: The bounty claim has been made by a contributor.
+     - **In Progress**: Work on the claimed bounty is currently in progress.
+     - **Review Requested**: The contributor has requested a review of the completed work.
+     - **Completed**: The claim has been successfully completed and accepted.
+     - **Rejected**: The claim has been rejected after review.
+     - **Cancelled**: The claim has been cancelled and will not proceed.
+   - **Relationships**:
+     - A bounty claim is linked to a `Bounty`.
+     - A bounty claim is linked to a `Person`.
+
+#### Relationships Between Models
+
+- **Initiative**:
+  - Contains multiple `Challenges`.
+  - Linked to a specific `Product`.
+
+- **Challenge**:
+  - Can be associated with one `Initiative`.
+  - Contains multiple `Bounties`.
+
+- **Bounty**:
+  - Must be associated with one `Challenge`.
+  - Can have multiple `BountyClaims`.
+
+- **BountyClaim**:
+  - Must be associated with one `Bounty`.
+  - Must be associated with one `Person`.
+
+#### Summary
+
+The hierarchical structure of Initiatives, Challenges, Bounties, and BountyClaims allows for a comprehensive and organized approach to project management. Each model progresses through specific statuses, enabling clear tracking and management of tasks at different levels. Understanding these relationships and statuses is crucial for effectively managing projects within the system.
