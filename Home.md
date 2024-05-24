@@ -70,7 +70,9 @@ This page outlines the status values and relationships between the `Initiative`,
 - **BountyClaim**:
   - Must be associated with one `Bounty`.
   - Must be associated with one `Person`.
+  - Only `BountyClaim` per `Person` per `Bounty` is allowed.
+  - Although one `Bounty` may have many `BountyClaims` (e.g. many requests for claims, failed or cancelled claims), only one `BountyClaims` per `Bounty` may be in a **Granted** status at any moment in time.
 
 #### Summary
 
-The hierarchical structure of Initiatives, Challenges, Bounties, and BountyClaims allows for a comprehensive and organized approach to project management. Each model progresses through specific statuses, enabling clear tracking and management of tasks at different levels. Understanding these relationships and statuses is crucial for effectively managing projects within the system.
+The simple but powerful structure of Initiatives, Challenges, Bounties, and BountyClaims allows for a comprehensive and organized approach to connecting products and talent in the unique marketplace model of OpenUnited. Each model progresses through specific statuses, enabling clear tracking and management of flows and tasks at different levels.
