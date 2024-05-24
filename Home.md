@@ -5,7 +5,15 @@
 
 This page outlines the status values and relationships between the `Initiative`, `Challenge`, `Bounty`, and `BountyClaim` models within OpenUnited. These models are designed to help product teams and contributors to have a shared and simple set of concepts to get things done with the benefits of product management and a talent marketplace in one platform.
 
-#### Models and Their Status Values
+1. **Initiative**: An Initiative represents a high-level goal or project within OpenUnited. It serves as an umbrella for organizing multiple Challenges related to a specific Product. Initiatives help structure larger pieces of work and provide a clear roadmap for achieving significant objectives. For example, an Initiative like "Implement new brand" might encompass various Challenges such as "Create new dashboard" and "Product videos."
+
+2. **Challenge**: A Challenge is a more focused task within an Initiative that breaks down the larger goal into manageable parts. Challenges can exist independently or be grouped under an Initiative. They are designed to facilitate collaboration among contributors with different skills. Each Challenge can have multiple Bounties that further detail the work needed. An example would be the Challenge "Create new dashboard," which includes specific Bounties like "Create design for new dashboard" and "Implement new dashboard."
+
+3. **Bounty**: A Bounty represents a specific opportunity for contributors to claim and work on within a Challenge. It is designed to attract talent by highlighting the appealing aspects of the work. Bounties belong to a particular Skill and can be associated with multiple areas of Expertise. Contributors pull work towards themselves by claiming Bounties, which can then be completed and reviewed. For instance, the Bounty "Create design for new dashboard" would require expertise in UX Design using tools like Figma.
+
+4. **BountyClaim**: A BountyClaim tracks the involvement and progress of a contributor in claiming and completing a Bounty. It ensures accountability and clear responsibility by allowing only one active Granted BountyClaim per Bounty at a time. The process involves requesting to claim the Bounty, working on it once granted, and submitting the completed work for review. This model helps manage the workflow and maintain quality control, ensuring that each task is properly handled and completed.
+
+#### Status Values
 
 1. **Initiative**
    - **Status Values**:
