@@ -70,7 +70,7 @@ This page outlines the status values and relationships between the `Initiative`,
 - **BountyClaim**:
   - Must be associated with one `Bounty`.
   - Must be associated with one `Person`.
-  - Only `BountyClaim` per `Person` per `Bounty` is allowed.
+  - A `Person` may only have one `BountyClaim` per per `Bounty`. Of course one `Person` may have many `BountyClaims` across different `Bounty` objects.
   - Although one `Bounty` may have many `BountyClaims` (e.g. many requests for claims, failed or cancelled claims), only one `BountyClaims` per `Bounty` may be in a **Granted** status at any moment in time.
 
 #### Summary
