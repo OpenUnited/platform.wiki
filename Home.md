@@ -3,7 +3,7 @@
 
 #### Overview
 
-This page outlines the status values and relationships between the `Initiative`, `Challenge`, `Bounty`, and `BountyClaim` models within OpenUnited. These models are designed to help product teams and contributors to have a shared and simple set of concepts to get things done with the benefits of product management and a talent marketplace in one platform.  
+This page outlines the status values and relationships between the `Initiative`, `Challenge`, `Bounty`, and `BountyClaim` models within OpenUnited. These models are designed to help product teams and contributors to have a shared and simple set of concepts to get things done with the benefits of product management and a talent marketplace in one platform.
 
 #### Models and Their Status Values
 
@@ -16,17 +16,20 @@ This page outlines the status values and relationships between the `Initiative`,
    - **Relationships**:
      - An initiative is linked to a `Product`.
      - An initiative can contain multiple `Challenges`.
+     - Example: "Implement new brand" with Challenges such as "Create new dashboard" and "Product videos".
 
 2. **Challenge**
    - **Status Values**:
      - **Draft**: The challenge is in the initial stage and not yet active.
-     - **Blocked**: The challenge is currently impeded by an issue.
+     - **Blocked**: The challenge is dependent on another Challenge.
      - **Active**: The challenge is currently in progress.
      - **Completed**: The challenge has been successfully completed.
      - **Cancelled**: The challenge has been cancelled and will not be completed.
    - **Relationships**:
      - A challenge can be optionally linked to an `Initiative`.
      - A challenge can contain multiple `Bounties`.
+     - Multiple contributors with different skills can collaborate on a single challenge.
+     - Example: "Create new dashboard" with Bounties like "Create design for new dashboard" (UX Design, Figma) and "Implement new dashboard" (Fullstack Development, Tailwind CSS, Python, Django).
 
 3. **Bounty**
    - **Status Values**:
@@ -38,6 +41,9 @@ This page outlines the status values and relationships between the `Initiative`,
    - **Relationships**:
      - A bounty is linked to a `Challenge`.
      - A bounty can have multiple `BountyClaims`.
+     - Each bounty belongs to one `Skill` (e.g., "Fullstack Development") and potentially multiple `Expertise` related to the selected Skill (e.g., "Python", "Django").
+     - Bounties are not just tasks but attractive opportunities for contributors to pull work towards themselves by claiming them.
+     - Example: "Create design for new dashboard" with the skill/expertise of UX Design (Figma) and "Implement new dashboard" with the skill/expertise of Fullstack Development (Tailwind CSS, Python, Django).
 
 4. **BountyClaim**
    - **Status Values**:
@@ -48,10 +54,11 @@ This page outlines the status values and relationships between the `Initiative`,
      - **Contributed**: The contributor has completed work and submitted it for review.
      - **Completed**: The claim has been successfully completed and accepted.
      - **Failed**: The work was submitted but rejected. The Bounty is then made available again to be claimed by someone else.
-
    - **Relationships**:
      - A bounty claim is linked to a `Bounty`.
      - A bounty claim is linked to a `Person`.
+     - A `Person` may only have one `BountyClaim` per `Bounty`. One `Person` may have many `BountyClaims` across different `Bounty` objects.
+     - Although one `Bounty` may have many `BountyClaims` (e.g., many requests for claims, failed or cancelled claims), only one `BountyClaim` per `Bounty` may be in a **Granted** status at any moment in time.
 
 #### Relationships Between Models
 
@@ -62,17 +69,18 @@ This page outlines the status values and relationships between the `Initiative`,
 - **Challenge**:
   - Can be associated with one `Initiative`.
   - Contains multiple `Bounties`.
+  - Allows for collaboration among contributors with different skills.
 
 - **Bounty**:
   - Must be associated with one `Challenge`.
   - Can have multiple `BountyClaims`.
+  - Belongs to one `Skill` and potentially multiple `Expertise` related to that skill.
 
 - **BountyClaim**:
   - Must be associated with one `Bounty`.
   - Must be associated with one `Person`.
-  - A `Person` may only have one `BountyClaim` per per `Bounty`. Of course one `Person` may have many `BountyClaims` across different `Bounty` objects.
-  - Although one `Bounty` may have many `BountyClaims` (e.g. many requests for claims, failed or cancelled claims), only one `BountyClaims` per `Bounty` may be in a **Granted** status at any moment in time.
+  - Only one active Granted BountyClaim per Bounty at any given time.
 
 #### Summary
 
-The simple but powerful structure of Initiatives, Challenges, Bounties, and BountyClaims allows for a comprehensive and organized approach to connecting products and talent in the unique marketplace model of OpenUnited. Each model progresses through specific statuses, enabling clear tracking and management of flows and tasks at different levels.
+The structured framework of Initiatives, Challenges, Bounties, and BountyClaims enables a comprehensive and organized approach to connecting products and talent in OpenUnited's marketplace model. The models are designed not only to manage project flows but also to attract contributors by emphasizing the opportunities available in claiming Bounties. This framework promotes collaboration among contributors with diverse skills, enhancing the efficiency and effectiveness of product development and management.
