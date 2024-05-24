@@ -71,14 +71,11 @@ This page outlines the status values and relationships between the `Initiative`,
 
 #### Relationships Between Models
 
-- **Initiative**:
-  - Contains multiple `Challenges`.
-  - Linked to a specific `Product`.
-
 - **Challenge**:
-  - Can be associated with one `Initiative`.
   - Contains multiple `Bounties`.
   - Allows for collaboration among contributors with different skills.
+  - Can depend on another `Challenge`.
+  - Can be optionally associated with one `Initiative`.
 
 - **Bounty**:
   - Must be associated with one `Challenge`.
@@ -89,6 +86,11 @@ This page outlines the status values and relationships between the `Initiative`,
   - Must be associated with one `Bounty`.
   - Must be associated with one `Person`.
   - Only one active Granted BountyClaim per Bounty at any given time.
+
+- **Initiative**:
+  - Contains multiple `Challenges`.
+  - Linked to a specific `Product`.
+
 
 #### Summary
 
