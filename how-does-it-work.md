@@ -9,7 +9,7 @@ flowchart TD
     subgraph Bounty Posters
         B1[Accept Contributor Agreement]
         B2[Review Contributor Guide]
-        B3[Create & Fund Bounties (Points or USD)]
+        B3[Create and Fund Bounties with Points or USD]
         B4[Choose Bounty Type: Challenge or Competition]
         B5[Optional: Group Challenges into Initiatives]
         B6[Set Challenge Dependencies]
