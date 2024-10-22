@@ -1,3 +1,4 @@
+```mermaid
 flowchart TD
     subgraph Setup Product
         A1[Create Product Tree of Product Areas]
@@ -52,3 +53,4 @@ flowchart TD
     C3 --> C4
     C4 --> C5
     C5 --> C6
+```
